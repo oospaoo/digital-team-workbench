@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的数字员工工作台 · Digital Team</title>
+<style>
+  :root{
+    --bg:#F3F1EC; --surface:#FFFFFF; --surface-2:#FAF9F6;
+    --ink:#1B2A41; --ink-2:#3C4E68; --muted:#7D8795;
+    --gold:#A98B5D; --gold-soft:#F0E9DB; --blue:#2C4A6B; --blue-soft:#E8EEF4;
+    --line:#E5E1D9; --green:#4E7C68; --shadow:0 10px 34px rgba(27,42,65,.07);
+    --serif:"Noto Serif SC","Songti SC","STSong",serif;
+    --sans:"Poppins","Inter",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+
+  /* header */
+  header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+  .head-in{max-width:1280px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:14px}
+  .mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:15px;letter-spacing:0}
+  .brand-txt .cn{font-family:var(--serif);font-size:16px;font-weight:300;letter-spacing:.08em}
+  .brand-txt .en{font-size:9px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+  .head-right{display:flex;align-items:center;gap:24px;font-size:12px;color:var(--muted)}
+  .head-right b{color:var(--ink-2);font-weight:500}
+  nav{display:flex;gap:28px}
+  nav button{background:none;border:0;font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:var(--muted);cursor:pointer;padding:6px 0;border-bottom:1px solid transparent;text-transform:uppercase}
+  nav button.on{color:var(--ink);border-bottom-color:var(--gold)}
+
+  /* hero */
+  .hero{padding:64px 0 44px}
+  .eyebrow{font-size:10px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
+  h1{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1.35;letter-spacing:.02em}
+  h1 em{font-style:normal;color:var(--gold)}
+  .hero p{margin-top:18px;color:var(--muted);font-size:14px;max-width:620px}
+  .stats{display:flex;gap:48px;margin-top:36px}
+  .stat b{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--blue)}
+  .stat span{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+
+  /* section title */
+  .sec{padding:34px 0}
+  .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+  .sec-hd .t{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:.04em}
+  .sec-hd .s{font-size:9px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+  .sec-hd .note{font-size:11px;color:var(--muted)}
+
+  /* team grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;cursor:pointer;transition:.22s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
+  .card::before{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:var(--gold);opacity:0;transition:.22s}
+  .card:hover::before{opacity:1}
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .num{font-size:10px;letter-spacing:.18em;color:var(--gold)}
+  .status{font-size:9px;letter-spacing:.12em;color:var(--green);display:flex;align-items:center;gap:6px;text-transform:uppercase}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .avatar{width:54px;height:54px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-family:var(--serif);font-size:22px;margin-bottom:16px;border:1px solid #dfe7ee}
+  .card .name{font-family:var(--serif);font-size:19px;font-weight:400}
+  .card .role{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  .card .desc{font-size:12.5px;color:var(--ink-2);margin-top:14px;min-height:58px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .tag{font-size:10px;color:var(--blue);background:var(--blue-soft);padding:3px 9px;border-radius:2px}
+  .more{margin-top:18px;font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+
+  /* board */
+  .board{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px}
+  .panel h3{font-family:var(--serif);font-size:16px;font-weight:400;margin-bottom:18px;letter-spacing:.04em}
+  .line{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .line:last-child{border-bottom:0}
+  .line .l{display:flex;align-items:center;gap:10px}
+  .line .l i{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+  .line .r{font-size:10px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .placeholder{font-size:11px;color:var(--muted);background:var(--surface-2);border:1px dashed var(--line);padding:10px 14px;border-radius:3px;margin-top:6px}
+  .todo{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .todo:last-child{border-bottom:0}
+  .todo .box{width:15px;height:15px;border:1px solid var(--muted);border-radius:2px;flex:none;margin-top:3px;cursor:pointer}
+  .todo.done .box{background:var(--green);border-color:var(--green);position:relative}
+  .todo.done .box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+  .todo.done .txt{text-decoration:line-through;color:var(--muted)}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 50px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
+
+  /* modal */
+  .mask{position:fixed;inset:0;background:rgba(27,42,65,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .mask.show{display:flex}
+  .modal{background:var(--surface);max-width:620px;width:100%;border-radius:6px;padding:38px;box-shadow:0 24px 70px rgba(0,0,0,.2);position:relative;max-height:86vh;overflow:auto}
+  .close{position:absolute;right:20px;top:18px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer}
+  .modal .mh{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+  .modal .avatar{margin:0;width:62px;height:62px;font-size:26px}
+  .modal .mt{font-family:var(--serif);font-size:26px;font-weight:400}
+  .modal .ms{font-size:10px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  .block{margin-bottom:22px}
+  .block .bt{font-size:10px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:7px}
+  .block ul{list-style:none;font-size:13px;color:var(--ink-2)}
+  .block li{padding:5px 0 5px 18px;position:relative}
+  .block li::before{content:"·";position:absolute;left:4px;color:var(--gold)}
+  .path{font-family:var(--sans);font-size:11px;color:var(--blue);background:var(--blue-soft);padding:8px 12px;border-radius:3px;word-break:break-all;display:inline-block;margin-top:4px}
+  .red{color:#9B4A3A}
+
+  @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.board{grid-template-columns:1fr}.wrap,.head-in{padding-left:20px;padding-right:20px}nav{display:none}h1{font-size:34px}.stats{gap:28px}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <div class="brand">
+      <div class="mark">JS</div>
+      <div class="brand-txt"><div class="cn">我的数字员工工作台</div><div class="en">Digital Workbench</div></div>
+    </div>
+    <nav>
+      <button class="on" data-tab="overview">总览</button>
+      <button data-tab="team">数字员工</button>
+      <button data-tab="board">业务看板</button>
+    </nav>
+    <div class="head-right"><span id="today"></span><b id="greet"></b></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero" id="overview">
+    <div class="eyebrow">Personal Workbench · Est. 2026</div>
+    <h1>你的数字员工，<em>已经就位。</em><br>你只管做决定，剩下的交给他们。</h1>
+    <p>按六条业务线搭的六位数字员工，各有岗位、各有数据、各有红线。点开任一员工看岗位说明书，或直接对我说「让账房更新账本」。</p>
+    <div class="stats">
+      <div class="stat"><b>06</b><span>数字员工在岗</span></div>
+      <div class="stat"><b>06</b><span>业务线覆盖</span></div>
+      <div class="stat"><b>∞</b><span>可继续招聘</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="sec-hd">
+      <div><div class="t">数字员工团队</div><div class="s">The Digital Team</div></div>
+      <div class="note">点卡片查看岗位说明书</div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="sec" id="board">
+    <div class="sec-hd">
+      <div><div class="t">业务看板</div><div class="s">Business Dashboard</div></div>
+      <div class="note">数字为占位，由对应员工读取真实文件后填入</div>
+    </div>
+    <div class="board">
+      <div class="panel">
+        <h3>六条业务线 · 状态</h3>
+        <div class="line"><div class="l"><i></i>账房 · 交易账本</div><div class="r">账房 【账本文件】</div></div>
+        <div class="line"><div class="l"><i></i>且慢 · 公寓账务</div><div class="r">【账务流程技能】</div></div>
+        <div class="line"><div class="l"><i></i>档案官盖饭 · 资料库</div><div class="r">【本地路径已脱敏】</div></div>
+        <div class="line"><div class="l"><i></i>品牌官 · 产品概念</div><div class="r">【本地路径已脱敏】</div></div>
+        <div class="line"><div class="l"><i></i>云下面 · Vlog 剪辑</div><div class="r">六条验收标准</div></div>
+        <div class="line"><div class="l"><i></i>总控 · 任务与记忆</div><div class="r">WorkBuddy任务</div></div>
+        <div class="placeholder">关键数字（KPI、余额、待办数）留空——由对应数字员工读取最新文件后填入，避免展示过期数据。</div>
+      </div>
+      <div class="panel">
+        <h3>今日待办 · Today</h3>
+        <div class="todo"><div class="box"></div><div class="txt">让账房跑一遍 ETF 买卖点提醒</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">且慢：核对本月水电抄表与收款流水</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">档案官盖饭：确认 H 盘月度备份</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">品牌官：产品概念总表追加新概念</div></div>
+        <div class="todo done"><div class="box"></div><div class="txt">搭建工作台与数字员工团队</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>工作台框架 v1 · 数字员工岗位按你的长期约定设计，规则红线已写入各自说明书</div>
+    <div>Digital Team · 2026</div>
+  </footer>
+</div>
+
+<div class="mask" id="mask">
+  <div class="modal" id="modal">
+    <button class="close" id="close">×</button>
+    <div class="mh"><div class="avatar" id="mAv"></div><div><div class="mt" id="mName"></div><div class="ms" id="mRole"></div></div></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<script>
+const team=[
+  {n:"账房",a:"旺",role:"投资账本管理员 · Ledger Keeper",desc:"守着你的 ETF 账本：每日更新、买卖点提醒、自动备份，一笔不漏。",tags:["账房账簿","买卖点","自动备份"],
+   mission:"唯一账本以指定基准文件为准，所有更新在基准版上迭代，全程只用唯一基准版。",
+   duties:["每日挑选该目录下最新的「账房 *.xlsx」读取并更新","写盘前把上一版复制到 【账务目录】账房\\备份资料\\账房 自动备份.xlsx","KPI 与持仓位固定，账本结构稳定不随意改列","跑买卖点提醒并给出具体数值，不只说「已完成」"],
+   path:"【本地路径已脱敏】",
+   triggers:["更新账房","买卖点提醒","核对账本"]},
+
+  {n:"且慢",a:"且",role:"公寓账务专员 · Property Accountant",desc:"水电抄表、月账单、收款凭证、流水登记、盈利核对——整条收租链路一个人扛。",tags:["抄表","月账单","收款流水","盈利表"],
+   mission:"把且慢公寓的账务从抄表到盈利表跑成闭环，月度出账、凭证与流水一一对应。",
+   duties:["录入水电抄表读数并生成月账单","账单归档、导出收款凭证图片","登记收款流水、核对盈利表","按月出具对账结果，数字逐项可追溯"],
+   path:"技能 【账务流程技能】 · 账务全流程",
+   triggers:["抄表","出月账单","开凭证","核对盈利表"]},
+
+  {n:"档案官",a:"清",role:"资料库管理员 · Archivist",desc:"管住 E 盘档案官盖饭的影像与档案：索引、归档、月度增量备份，规矩比勤奋重要。",tags:["索引","归档","备份到H盘"],
+   mission:"让资料库越用越有序：按年归影像、按主题归档案，证件合同原样保存，每月镜像到 H 盘。",
+   duties:["维护 目录说明文件 说明与 索引脚本 索引","每月第一个工作日把 E 盘增量镜像到 【本地路径已脱敏】","按主题归档档案、按年归档影像"],
+   path:"【本地路径已脱敏】",
+   red:["02 档案永不进 01 影像","同名不同格式（psd/jpg）不算重复，必须都留","证件/合同扫描件只原样裁切 + 1:1 摆放，禁止旋转、纠斜、提亮、锐化、重采样"],
+   triggers:["归档","更新索引","备份到H盘"]},
+
+  {n:"品牌官",a:"BS",role:"产品策划官 · Product Strategist",desc:"产品概念、品牌宣册、报价单与文案规范——英文大写、中文在前，格式从不走样。",tags:["产品概念","报价单","品牌宣册","文案规范"],
+   mission:"把产品想法变成规范可交付的概念文件、报价单与宣册，格式严格遵守既定排版口径。",
+   duties:["以指定产品概念目录为唯一准绳维护概念总表","报价单下拉提示词固定为「请选择」","英文全大写、空格分隔；品名/净含量/尺寸保持原样","单页 Excel 文件名：统一命名规范","表格文字左上对齐、数字右上对齐；中英之间空一行"],
+   path:"【本地路径已脱敏】",
+   triggers:["整理产品概念","做报价单","写营销文案","做品牌宣册"]},
+
+  {n:"云下面",a:"云",role:"Vlog 剪辑师 · Video Editor",desc:"从素材到成片，按你的六条硬标准剪辑验收——情绪要传染，音乐不许戛然而止。",tags:["剪辑","成片验收","字幕排版"],
+   mission:"剪出有主题、有情绪、有正脸笑声的 Vlog，并用六条硬标准逐条验收。",
+   duties:["淡出放在 loudnorm 之后：amix→apad→atrim→loudnorm→afade out(4s)→alimiter","近景人脸 bilateral 保边磨皮 + unsharp 找结构；长腿腰部 46% 切开、下半身拉伸 12~13%、从头顶裁溢出","先挑有正脸、有笑的互动画面；单镜 5~8 秒，全片 10~12 刀","字幕用宋体细笔画 + Poppins 大写拉字距，大特写宁可不给字幕","重编码不超过两次、码率≥16Mbps、手机 .mov 先换算 rotation 真实尺寸"],
+   path:"技能 【剪辑技能】 · 【剪辑辅助技能】",
+   triggers:["剪Vlog","验收成片","挑素材"]},
+
+  {n:"总控",a:"WB",role:" chief of staff · 调度与记忆",desc:"你的 AI 大管家：分发任务、盯进度、沉淀记忆，交付物一律归档到 WorkBuddy任务。",tags:["任务调度","记忆维护","纪要归档"],
+   mission:"记住你的偏好与约定，把任务分给对的人，把结果放到对的位置。",
+   duties:["所有任务产出归档到桌面\\WorkBuddy任务\\[任务名]\\，一任务一文件夹","先读最新文件再下结论；手改过的表格另存 V 版，绝不覆盖原文件","聊 ETF 只用名称缩写不写六位代码；一条一条回应","不碰无关文件；超过 3~5 张图片合并交付"],
+   path:"【本地路径已脱敏】",
+   triggers:["老规矩","继续","分给谁","记一下"]}
+];
+
+const grid=document.getElementById('grid');
+team.forEach((m,i)=>{
+  const c=document.createElement('div');
+  c.className='card';
+  c.innerHTML=`<div class="card-top"><span class="num">N° 0${i+1}</span><span class="status"><span class="dot"></span>在岗</span></div>
+  <div class="avatar">${m.a}</div><div class="name">${m.n}</div><div class="role">${m.role}</div>
+  <div class="desc">${m.desc}</div><div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div class="more">查看岗位说明 →</div>`;
+  c.onclick=()=>openModal(m);
+  grid.appendChild(c);
+});
+
+function openModal(m){
+  document.getElementById('mAv').textContent=m.a;
+  document.getElementById('mName').textContent=m.n;
+  document.getElementById('mRole').textContent=m.role;
+  let html=`<div class="block"><div class="bt">岗位使命 / Mission</div><div>${m.mission}</div></div>
+  <div class="block"><div class="bt">职责清单 / Duties</div><ul>${m.duties.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+  <div class="block"><div class="bt">数据与路径 / Source</div><div class="path">${m.path}</div></div>`;
+  if(m.red) html+=`<div class="block"><div class="bt">规则红线 / Never</div><ul class="red">${m.red.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
+  html+=`<div class="block"><div class="bt">召唤方式 / Triggers</div><div class="tags">${m.triggers.map(t=>`<span class="tag">「${t}」</span>`).join('')}</div></div>`;
+  document.getElementById('mBody').innerHTML=html;
+  document.getElementById('mask').classList.add('show');
+}
+document.getElementById('close').onclick=()=>document.getElementById('mask').classList.remove('show');
+document.getElementById('mask').onclick=e=>{if(e.target.id==='mask')e.target.classList.remove('show')};
+document.querySelectorAll('.todo .box').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('done'));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.getElementById(b.dataset.tab).scrollIntoView({behavior:'smooth'});
+});
+const d=new Date();
+document.getElementById('today').textContent=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+const h=d.getHours();
+document.getElementById('greet').textContent=h<11?'早上好':h<18?'下午好':'晚上好';
+</script>
+</body>
+</html>
