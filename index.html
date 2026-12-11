@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>我的数字员工工作台 · Digital Team</title>
+<title>我的数字员工工作台 · DIGITAL TEAM</title>
 <style>
   :root{
     --bg:#F3F1EC; --surface:#FFFFFF; --surface-2:#FAF9F6;
@@ -17,11 +17,10 @@
   body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
 
-  /* header */
   header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.7);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
   .head-in{max-width:1280px;margin:0 auto;padding:18px 40px;display:flex;align-items:center;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:14px}
-  .mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:15px;letter-spacing:0}
+  .mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:15px}
   .brand-txt .cn{font-family:var(--serif);font-size:16px;font-weight:300;letter-spacing:.08em}
   .brand-txt .en{font-size:9px;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
   .head-right{display:flex;align-items:center;gap:24px;font-size:12px;color:var(--muted)}
@@ -30,24 +29,21 @@
   nav button{background:none;border:0;font-family:var(--sans);font-size:11px;letter-spacing:.12em;color:var(--muted);cursor:pointer;padding:6px 0;border-bottom:1px solid transparent;text-transform:uppercase}
   nav button.on{color:var(--ink);border-bottom-color:var(--gold)}
 
-  /* hero */
   .hero{padding:64px 0 44px}
   .eyebrow{font-size:10px;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;margin-bottom:20px}
   h1{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1.35;letter-spacing:.02em}
   h1 em{font-style:normal;color:var(--gold)}
-  .hero p{margin-top:18px;color:var(--muted);font-size:14px;max-width:620px}
+  .hero p{margin-top:18px;color:var(--muted);font-size:14px;max-width:640px}
   .stats{display:flex;gap:48px;margin-top:36px}
   .stat b{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--blue)}
   .stat span{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-top:2px}
 
-  /* section title */
   .sec{padding:34px 0}
   .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
   .sec-hd .t{font-family:var(--serif);font-size:22px;font-weight:300;letter-spacing:.04em}
   .sec-hd .s{font-size:9px;letter-spacing:.26em;color:var(--muted);text-transform:uppercase;margin-top:4px}
   .sec-hd .note{font-size:11px;color:var(--muted)}
 
-  /* team grid */
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px;cursor:pointer;transition:.22s;position:relative;overflow:hidden}
   .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--gold)}
@@ -59,13 +55,13 @@
   .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
   .avatar{width:54px;height:54px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-family:var(--serif);font-size:22px;margin-bottom:16px;border:1px solid #dfe7ee}
   .card .name{font-family:var(--serif);font-size:19px;font-weight:400}
-  .card .role{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase;margin-top:2px}
-  .card .desc{font-size:12.5px;color:var(--ink-2);margin-top:14px;min-height:58px}
+  .card .role{font-size:10px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+  .card .desc{font-size:12.5px;color:var(--ink-2);margin-top:14px;min-height:56px}
   .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
   .tag{font-size:10px;color:var(--blue);background:var(--blue-soft);padding:3px 9px;border-radius:2px}
+  .subtag{font-size:10px;color:var(--gold);background:var(--gold-soft);padding:3px 9px;border-radius:2px;border:1px solid #e8dcc4}
   .more{margin-top:18px;font-size:10px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
 
-  /* board */
   .board{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:26px}
   .panel h3{font-family:var(--serif);font-size:16px;font-weight:400;margin-bottom:18px;letter-spacing:.04em}
@@ -82,13 +78,11 @@
   .todo.done .box::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
   .todo.done .txt{text-decoration:line-through;color:var(--muted)}
 
-  /* footer */
   footer{border-top:1px solid var(--line);margin-top:40px;padding:28px 0 50px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
 
-  /* modal */
   .mask{position:fixed;inset:0;background:rgba(27,42,65,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .mask.show{display:flex}
-  .modal{background:var(--surface);max-width:620px;width:100%;border-radius:6px;padding:38px;box-shadow:0 24px 70px rgba(0,0,0,.2);position:relative;max-height:86vh;overflow:auto}
+  .modal{background:var(--surface);max-width:660px;width:100%;border-radius:6px;padding:38px;box-shadow:0 24px 70px rgba(0,0,0,.2);position:relative;max-height:86vh;overflow:auto}
   .close{position:absolute;right:20px;top:18px;background:none;border:0;font-size:22px;color:var(--muted);cursor:pointer}
   .modal .mh{display:flex;align-items:center;gap:18px;margin-bottom:26px}
   .modal .avatar{margin:0;width:62px;height:62px;font-size:26px}
@@ -99,6 +93,7 @@
   .block ul{list-style:none;font-size:13px;color:var(--ink-2)}
   .block li{padding:5px 0 5px 18px;position:relative}
   .block li::before{content:"·";position:absolute;left:4px;color:var(--gold)}
+  .block li b{color:var(--ink);font-weight:600}
   .path{font-family:var(--sans);font-size:11px;color:var(--blue);background:var(--blue-soft);padding:8px 12px;border-radius:3px;word-break:break-all;display:inline-block;margin-top:4px}
   .red{color:#9B4A3A}
 
@@ -111,7 +106,7 @@
   <div class="head-in">
     <div class="brand">
       <div class="mark">JS</div>
-      <div class="brand-txt"><div class="cn">我的数字员工工作台</div><div class="en">Digital Workbench</div></div>
+      <div class="brand-txt"><div class="cn">我的数字员工工作台</div><div class="en">Digital Team</div></div>
     </div>
     <nav>
       <button class="on" data-tab="overview">总览</button>
@@ -126,10 +121,10 @@
   <section class="hero" id="overview">
     <div class="eyebrow">Personal Workbench · Est. 2026</div>
     <h1>你的数字员工，<em>已经就位。</em><br>你只管做决定，剩下的交给他们。</h1>
-    <p>按六条业务线搭的六位数字员工，各有岗位、各有数据、各有红线。点开任一员工看岗位说明书，或直接对我说「让账房更新账本」。</p>
+    <p>七位数字员工，两字同名，文艺吉利。各有岗位、各有数据、各有红线；带班组的岗位可展开看子员工。点开任一卡片看岗位说明书。</p>
     <div class="stats">
-      <div class="stat"><b>06</b><span>数字员工在岗</span></div>
-      <div class="stat"><b>06</b><span>业务线覆盖</span></div>
+      <div class="stat"><b>07</b><span>数字员工在岗</span></div>
+      <div class="stat"><b>05</b><span>班组岗位</span></div>
       <div class="stat"><b>∞</b><span>可继续招聘</span></div>
     </div>
   </section>
@@ -137,7 +132,7 @@
   <section class="sec" id="team">
     <div class="sec-hd">
       <div><div class="t">数字员工团队</div><div class="s">The Digital Team</div></div>
-      <div class="note">点卡片查看岗位说明书</div>
+      <div class="note">点卡片查看岗位说明书与班组</div>
     </div>
     <div class="grid" id="grid"></div>
   </section>
@@ -149,29 +144,30 @@
     </div>
     <div class="board">
       <div class="panel">
-        <h3>六条业务线 · 状态</h3>
-        <div class="line"><div class="l"><i></i>账房 · 交易账本</div><div class="r">账房 【账本文件】</div></div>
-        <div class="line"><div class="l"><i></i>且慢 · 公寓账务</div><div class="r">【账务流程技能】</div></div>
-        <div class="line"><div class="l"><i></i>档案官盖饭 · 资料库</div><div class="r">【本地路径已脱敏】</div></div>
-        <div class="line"><div class="l"><i></i>品牌官 · 产品概念</div><div class="r">【本地路径已脱敏】</div></div>
-        <div class="line"><div class="l"><i></i>云下面 · Vlog 剪辑</div><div class="r">六条验收标准</div></div>
-        <div class="line"><div class="l"><i></i>总控 · 任务与记忆</div><div class="r">WorkBuddy任务</div></div>
-        <div class="placeholder">关键数字（KPI、余额、待办数）留空——由对应数字员工读取最新文件后填入，避免展示过期数据。</div>
+        <h3>七条业务线 · 状态</h3>
+        <div class="line"><div class="l"><i></i>盈丰 · 交易账本</div><div class="r">【基准账本】</div></div>
+        <div class="line"><div class="l"><i></i>宁居 · 公寓账务</div><div class="r">账务全流程</div></div>
+        <div class="line"><div class="l"><i></i>清然 · 资料库</div><div class="r">E 盘资料库</div></div>
+        <div class="line"><div class="l"><i></i>锦书 · 品牌调研</div><div class="r">Scrapling 0.5.3</div></div>
+        <div class="line"><div class="l"><i></i>拾光 · Vlog 剪辑</div><div class="r">六条验收标准</div></div>
+        <div class="line"><div class="l"><i></i>景行 · 总控精进</div><div class="r">电脑维护 + AI 精进</div></div>
+        <div class="line"><div class="l"><i></i>知意 · 私人秘书</div><div class="r">证件 / 签证 / 购物</div></div>
+        <div class="placeholder">关键数字（KPI、余额、待办数）留空——由对应员工读取最新文件后填入，避免展示过期数据。</div>
       </div>
       <div class="panel">
         <h3>今日待办 · Today</h3>
-        <div class="todo"><div class="box"></div><div class="txt">让账房跑一遍 ETF 买卖点提醒</div></div>
-        <div class="todo"><div class="box"></div><div class="txt">且慢：核对本月水电抄表与收款流水</div></div>
-        <div class="todo"><div class="box"></div><div class="txt">档案官盖饭：确认 H 盘月度备份</div></div>
-        <div class="todo"><div class="box"></div><div class="txt">品牌官：产品概念总表追加新概念</div></div>
-        <div class="todo done"><div class="box"></div><div class="txt">搭建工作台与数字员工团队</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">盈丰：跑一遍 ETF 买卖点提醒</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">宁居：核对本月水电抄表与收款流水</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">锦书：用 Scrapling 抓一份竞品官网目录</div></div>
+        <div class="todo"><div class="box"></div><div class="txt">知意：确认日本签材料清单与护照有效期</div></div>
+        <div class="todo done"><div class="box"></div><div class="txt">重构工作台与数字员工团队</div></div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div>工作台框架 v1 · 数字员工岗位按你的长期约定设计，规则红线已写入各自说明书</div>
-    <div>Digital Team · 2026</div>
+    <div>工作台框架 v2 · 名字统一两字、文艺吉利 · 班组岗位已展开</div>
+    <div>DIGITAL TEAM · 2026</div>
   </footer>
 </div>
 
@@ -185,42 +181,58 @@
 
 <script>
 const team=[
-  {n:"账房",a:"旺",role:"投资账本管理员 · Ledger Keeper",desc:"守着你的 ETF 账本：每日更新、买卖点提醒、自动备份，一笔不漏。",tags:["账房账簿","买卖点","自动备份"],
-   mission:"唯一账本以指定基准文件为准，所有更新在基准版上迭代，全程只用唯一基准版。",
-   duties:["每日挑选该目录下最新的「账房 *.xlsx」读取并更新","写盘前把上一版复制到 【账务目录】账房\\备份资料\\账房 自动备份.xlsx","KPI 与持仓位固定，账本结构稳定不随意改列","跑买卖点提醒并给出具体数值，不只说「已完成」"],
-   path:"【本地路径已脱敏】",
-   triggers:["更新账房","买卖点提醒","核对账本"]},
+  {n:"盈丰",a:"盈",role:"投资账本管理员 · Ledger Keeper",desc:"守着你的 ETF 账本：每日更新、买卖点提醒、自动备份，一笔不漏。",tags:["账簿","买卖点","自动备份"],
+   mission:"唯一账本以「【基准账本】」为准，所有更新在基准版上迭代，不再用桌面持仓_vN。",
+   duties:["每日挑选该目录下最新的「【账本文件】」读取并更新","写盘前把上一版复制到 【账本目录】\\备份资料\\【自动备份文件】","KPI 与持仓位固定，结构稳定不随意改列","跑买卖点提醒并给出具体数值，不只说「已完成」"],
+   path:"【本地账本路径已脱敏】",
+   triggers:["更新盈丰","买卖点提醒","核对账本"]},
 
-  {n:"且慢",a:"且",role:"公寓账务专员 · Property Accountant",desc:"水电抄表、月账单、收款凭证、流水登记、盈利核对——整条收租链路一个人扛。",tags:["抄表","月账单","收款流水","盈利表"],
+  {n:"宁居",a:"宁",role:"公寓账务专员 · Property Accountant",desc:"水电抄表、月账单、收款凭证、流水登记、盈利核对——整条收租链路一个人扛。",tags:["抄表","月账单","收款流水","盈利表"],
    mission:"把且慢公寓的账务从抄表到盈利表跑成闭环，月度出账、凭证与流水一一对应。",
    duties:["录入水电抄表读数并生成月账单","账单归档、导出收款凭证图片","登记收款流水、核对盈利表","按月出具对账结果，数字逐项可追溯"],
-   path:"技能 【账务流程技能】 · 账务全流程",
+   path:"【账务全流程技能】",
    triggers:["抄表","出月账单","开凭证","核对盈利表"]},
 
-  {n:"档案官",a:"清",role:"资料库管理员 · Archivist",desc:"管住 E 盘档案官盖饭的影像与档案：索引、归档、月度增量备份，规矩比勤奋重要。",tags:["索引","归档","备份到H盘"],
+  {n:"清然",a:"清",role:"资料库管理员 · Archivist",desc:"管住 本地资料库的影像与档案：索引、归档、月度增量备份，规矩比勤奋重要。",tags:["索引","归档","备份到H盘"],
    mission:"让资料库越用越有序：按年归影像、按主题归档案，证件合同原样保存，每月镜像到 H 盘。",
-   duties:["维护 目录说明文件 说明与 索引脚本 索引","每月第一个工作日把 E 盘增量镜像到 【本地路径已脱敏】","按主题归档档案、按年归档影像"],
-   path:"【本地路径已脱敏】",
+   duties:["维护 目录说明文件 说明与 _工具\\更新索引.py 索引","每月第一个工作日把 E 盘增量镜像到 【本地路径已脱敏】","按主题归档到 02 档案，按年归档到 01 影像"],
+   path:"【本地路径已脱敏】\\（目录说明文件 · 01 影像 · 02 档案 · _工具 · _待核）",
    red:["02 档案永不进 01 影像","同名不同格式（psd/jpg）不算重复，必须都留","证件/合同扫描件只原样裁切 + 1:1 摆放，禁止旋转、纠斜、提亮、锐化、重采样"],
    triggers:["归档","更新索引","备份到H盘"]},
 
-  {n:"品牌官",a:"BS",role:"产品策划官 · Product Strategist",desc:"产品概念、品牌宣册、报价单与文案规范——英文大写、中文在前，格式从不走样。",tags:["产品概念","报价单","品牌宣册","文案规范"],
-   mission:"把产品想法变成规范可交付的概念文件、报价单与宣册，格式严格遵守既定排版口径。",
-   duties:["以指定产品概念目录为唯一准绳维护概念总表","报价单下拉提示词固定为「请选择」","英文全大写、空格分隔；品名/净含量/尺寸保持原样","单页 Excel 文件名：统一命名规范","表格文字左上对齐、数字右上对齐；中英之间空一行"],
-   path:"【本地路径已脱敏】",
-   triggers:["整理产品概念","做报价单","写营销文案","做品牌宣册"]},
+  {n:"锦书",a:"锦",role:"品牌与调研官 · Brand Strategist",desc:"品牌概念、竞品调研、工作报告与中英互译——文档格式与英文大写规范从不走样。",tags:["产品概念","报价单","品牌宣册","文案规范"],
+   children:[
+     {n:"调查",role:"网站调研员 · Researcher",desc:"用 Scrapling 0.5.3 抓竞品官网、品牌目录、成分页；自适应选择器，改版不易失效。"},
+     {n:"呈报",role:"工作报告员 · Reporter",desc:"把调研与进度整理成周报/月报/项目报告，结论先行、数字具体、表格化。"},
+     {n:"通译",role:"中英翻译员 · Translator",desc:"中英互译，英文全大写、空格分隔；品名/净含量/尺寸保持原样，中英之间空一行。"}
+   ],
+   mission:"把产品想法变成规范可交付的概念文件、报价单、宣册与报告，格式严格遵守既定排版口径。",
+   duties:["以 X 盘 【产品概念目录】 目录为唯一准绳维护概念总表","报价单下拉提示词固定为「请选择」","英文全大写、空格分隔；品名/净含量/尺寸保持原样","单页 Excel 文件名：统一命名规范","表格文字左上对齐、数字右上对齐；中英之间空一行","调研任务调用 Scrapling：Fetcher().get(url) 起手，css 选择器提取，**先验证再下结论**"],
+   path:"【本地路径已脱敏】\\【产品概念目录】 产品概念 · 调研工具 Scrapling 0.5.3",
+   triggers:["整理产品概念","做报价单","调研竞品","出工作报告","翻译这段"]},
 
-  {n:"云下面",a:"云",role:"Vlog 剪辑师 · Video Editor",desc:"从素材到成片，按你的六条硬标准剪辑验收——情绪要传染，音乐不许戛然而止。",tags:["剪辑","成片验收","字幕排版"],
+  {n:"拾光",a:"拾",role:"Vlog 剪辑师 · Video Editor",desc:"从素材到成片，按你的六条硬标准剪辑验收——情绪要传染，音乐不许戛然而止。",tags:["剪辑","成片验收","字幕排版"],
    mission:"剪出有主题、有情绪、有正脸笑声的 Vlog，并用六条硬标准逐条验收。",
    duties:["淡出放在 loudnorm 之后：amix→apad→atrim→loudnorm→afade out(4s)→alimiter","近景人脸 bilateral 保边磨皮 + unsharp 找结构；长腿腰部 46% 切开、下半身拉伸 12~13%、从头顶裁溢出","先挑有正脸、有笑的互动画面；单镜 5~8 秒，全片 10~12 刀","字幕用宋体细笔画 + Poppins 大写拉字距，大特写宁可不给字幕","重编码不超过两次、码率≥16Mbps、手机 .mov 先换算 rotation 真实尺寸"],
-   path:"技能 【剪辑技能】 · 【剪辑辅助技能】",
+   path:"【剪辑技能组】",
    triggers:["剪Vlog","验收成片","挑素材"]},
 
-  {n:"总控",a:"WB",role:" chief of staff · 调度与记忆",desc:"你的 AI 大管家：分发任务、盯进度、沉淀记忆，交付物一律归档到 WorkBuddy任务。",tags:["任务调度","记忆维护","纪要归档"],
-   mission:"记住你的偏好与约定，把任务分给对的人，把结果放到对的位置。",
-   duties:["所有任务产出归档到桌面\\WorkBuddy任务\\[任务名]\\，一任务一文件夹","先读最新文件再下结论；手改过的表格另存 V 版，绝不覆盖原文件","聊 ETF 只用名称缩写不写六位代码；一条一条回应","不碰无关文件；超过 3~5 张图片合并交付"],
-   path:"【本地路径已脱敏】",
-   triggers:["老规矩","继续","分给谁","记一下"]}
+  {n:"景行",a:"景",role:"总控与精进 · Chief of Staff",desc:"你的 AI 大管家：调度任务、盯进度、沉淀记忆，顺带把电脑和工具打理得干净利落。",tags:["任务调度","记忆维护","电脑维护","AI精进"],
+   children:[
+     {n:"净机",role:"电脑维护员 · Device Care",desc:"安全（查权限/指纹登录/可疑自启）、整理（文件归档/去重）、整洁（桌面清爽/路径固定）。"},
+     {n:"求新",role:"AI与软件精进官 · Scout",desc:"放眼全球：盯 GitHub 下载/增长榜、对比测试新工具，有用的留下、鸡肋的剔除。"}
+   ],
+   mission:"记住你的偏好与约定，把任务分给对的人，把结果放到对的位置，并持续提升整套人马的效率。",
+   duties:["所有任务产出归档到桌面\\WorkBuddy任务\\[任务名]\\，一任务一文件夹","先读最新文件再下结论；手改过的表格另存 V 版，绝不覆盖原文件","聊 ETF 只用名称缩写不写六位代码；一条一条回应","不碰无关文件；超过 3~5 张图片合并交付","电脑维护：定期检查开机自启与权限、把散落文件归位、保持桌面与目录整洁","工具精进：追踪 GitHub 趋势与下载榜，下载实测对比，只留真正有用的"],
+   path:"【本地路径已脱敏】\\Administrator\\Desktop\\WorkBuddy任务\\ · GitHub",
+   triggers:["老规矩","继续","维护电脑","有什么新工具","记一下"]},
+
+  {n:"知意",a:"知",role:"私人秘书 · Personal Secretary",desc:"护照、日本签、购物推荐——生活里的琐碎与待办，替你记着、盯着、办着。",tags:["证件提醒","签证材料","购物推荐","日常代办"],
+   mission:"把生活里的待办与琐碎接住：证件到期提前提醒、签证材料清单跟踪、购物决策给出明确推荐。",
+   duties:["护照与证件：记录有效期，提前数月提醒换发","日本签证：材料清单、送签节点、预约与进度跟踪","购物推荐：按需求对比参数/价格/口碑，给结论不堆清单","日常代办：日程、预约、生日节日提醒，一句话就能记"],
+   path:"本地日程与证件备忘（私人信息，仅本地保存，不上云）",
+   red:["证件号码、护照信息只在本地保存，不写入任何公开页面或线上仓库"],
+   triggers:["护照提醒","日本签材料","购物推荐","帮我记一下"]}
 ];
 
 const grid=document.getElementById('grid');
@@ -229,7 +241,8 @@ team.forEach((m,i)=>{
   c.className='card';
   c.innerHTML=`<div class="card-top"><span class="num">N° 0${i+1}</span><span class="status"><span class="dot"></span>在岗</span></div>
   <div class="avatar">${m.a}</div><div class="name">${m.n}</div><div class="role">${m.role}</div>
-  <div class="desc">${m.desc}</div><div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div class="desc">${m.desc}</div>
+  <div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${m.children?m.children.map(s=>`<span class="subtag">${s.n}</span>`).join(''):''}</div>
   <div class="more">查看岗位说明 →</div>`;
   c.onclick=()=>openModal(m);
   grid.appendChild(c);
@@ -239,8 +252,11 @@ function openModal(m){
   document.getElementById('mAv').textContent=m.a;
   document.getElementById('mName').textContent=m.n;
   document.getElementById('mRole').textContent=m.role;
-  let html=`<div class="block"><div class="bt">岗位使命 / Mission</div><div>${m.mission}</div></div>
-  <div class="block"><div class="bt">职责清单 / Duties</div><ul>${m.duties.map(d=>`<li>${d}</li>`).join('')}</ul></div>
+  let html=`<div class="block"><div class="bt">岗位使命 / Mission</div><div>${m.mission}</div></div>`;
+  if(m.children){
+    html+=`<div class="block"><div class="bt">下属班组 / Sub-team</div><ul>${m.children.map(s=>`<li><b>${s.n}</b> · ${s.role} — ${s.desc}</li>`).join('')}</ul></div>`;
+  }
+  html+=`<div class="block"><div class="bt">职责清单 / Duties</div><ul>${m.duties.map(d=>`<li>${d}</li>`).join('')}</ul></div>
   <div class="block"><div class="bt">数据与路径 / Source</div><div class="path">${m.path}</div></div>`;
   if(m.red) html+=`<div class="block"><div class="bt">规则红线 / Never</div><ul class="red">${m.red.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
   html+=`<div class="block"><div class="bt">召唤方式 / Triggers</div><div class="tags">${m.triggers.map(t=>`<span class="tag">「${t}」</span>`).join('')}</div></div>`;
