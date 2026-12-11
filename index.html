@@ -45,7 +45,7 @@
   .sec-hd .note{font-size:12px;color:var(--muted)}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;min-height:236px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;min-height:256px}
   .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
   .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
   .num{font-size:12px;color:var(--muted)}
@@ -54,8 +54,8 @@
   .avatar{width:48px;height:48px;border-radius:3px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:21px;margin-bottom:12px}
   .card .name{font-family:var(--serif);font-size:19px}
   .card .role{font-size:12px;color:var(--muted);margin-top:1px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;align-content:flex-start;min-height:52px}
-  .tag{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:2px}
+  .tags{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:18px;min-height:64px;align-content:start}
+  .tag{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:5px 2px;border-radius:2px;text-align:center}
   .subtag{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;border-radius:2px}
   .more{margin-top:auto;padding-top:16px;font-size:12px;color:var(--accent)}
 
@@ -77,6 +77,7 @@
 
   footer{border-top:1px solid var(--line);margin-top:34px;padding:24px 0 44px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
 
+  .tags-inline{display:flex;flex-wrap:wrap;min-height:0}.tags-inline .tag{padding:3px 9px}
   .mask{position:fixed;inset:0;background:rgba(30,42,56,.40);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
   .mask.show{display:flex}
   .modal{background:var(--surface);max-width:660px;width:100%;border-radius:5px;padding:34px;box-shadow:0 22px 60px rgba(0,0,0,.18);position:relative;max-height:86vh;overflow:auto}
@@ -173,7 +174,7 @@
 
 <script>
 const team=[
-  {n:"旺财",a:"旺",role:"交易账本",tags:["基准账本","买卖提醒","自动备份","现金对账"],
+  {n:"旺财",a:"旺",role:"交易账本",tags:["基准账本","买卖提醒","自动备份","现金对账","挂单扫描","收盘复盘","策略日志","行情核对"],
    mission:"账本全程只用唯一基准版迭代，任何更新都先备份、后写入，数字必须可追溯。",
    duties:["盘中 10:30、14:30 自动跑挂单扫描：触发清仓/破位减1/3/减半/加一档的写入挂单，持有不写","收盘后 15:10 自动跑账本刷新：现价、今日%、60日前低、说明列，并在策略日志追记当天一段","汇报只列动作不是「持有」的标的，并说明触发哪个价位","写盘前复制上一版到备份资料；出错区分抓取失败还是文件被占用，绝不报成已更新"],
    can:["核对三段自动任务今天的执行结果（挂单、收盘刷新、策略日志）","盘中实时扫一遍行情，报出触发信号的品种和价位","读回账本检查关键指标、动作栏无报错、策略日志没重复叠加"],
@@ -181,14 +182,14 @@ const team=[
    red:["不再使用桌面旧版持仓表","用户手改过的表格另存新版本，绝不覆盖原文件","聊交易只用名称缩写，不写六位代码"],
    triggers:["核对今日账本","盘中实现行情","看今日挂单"]},
 
-  {n:"且慢",a:"且",role:"公寓账务",tags:["抄表读数","月度账单","收款凭证","盈利核对"],
+  {n:"且慢",a:"且",role:"公寓账务",tags:["抄表读数","月度账单","收款凭证","盈利核对","账单归档","流水登记","凭证导出","对账分析"],
    mission:"把公寓账务从抄表到盈利表跑成闭环，月度出账、凭证与流水一一对应。",
    duties:["录入水电抄表读数并生成月账单","账单归档、导出收款凭证图片","登记收款流水、核对盈利表","按月出具对账结果，数字逐项可追溯"],
    can:["有抄表读数时，录入并生成本月账单","把月账单归档、导出收款凭证图片","登记收款流水后，核对盈利表并给出逐项数字"],
    path:"账务全流程技能 · 指定公寓",
    triggers:["抄表","出月账单","开凭证","核对盈利表"]},
 
-  {n:"企划",a:"锦",role:"品牌调研",tags:["产品概念","竞品调研","工作报告","中英互译"],
+  {n:"企划",a:"锦",role:"品牌调研",tags:["产品概念","竞品调研","工作报告","中英互译","概念总表","报价制作","宣册排版","网页抓取"],
    children:[
      {n:"调查",role:"网站调研",desc:"用网页抓取工具取竞品官网、品牌目录、成分页；自适应选择器，改版不易失效。"},
      {n:"呈报",role:"工作报告",desc:"把调研与进度整理成周报、月报、项目报告，结论先行、数字具体、表格化。"},
@@ -200,7 +201,7 @@ const team=[
    path:"指定产品概念目录 · 网页抓取工具",
    triggers:["整理产品概念","做报价单","调研竞品","出工作报告","翻译这段"]},
 
-  {n:"拾光",a:"拾",role:"影像剪辑",tags:["视频剪辑","成片验收","字幕排版","影像备份"],
+  {n:"拾光",a:"拾",role:"影像剪辑",tags:["视频剪辑","成片验收","字幕排版","影像备份","选片审美","影像归档","素材整理","索引维护"],
    children:[
      {n:"剪辑",role:"成片制作",desc:"按六条硬标准从素材做到成片：情绪传染、音乐渐弱、人像美化、字幕文艺、画质不糊。"},
      {n:"归档",role:"资料维护",desc:"影像按年、档案按主题归档；维护目录说明与索引，每月做一次增量镜像备份。"}
@@ -212,7 +213,7 @@ const team=[
    red:["档案永不进影像目录","同名不同格式不算重复，必须都留","证件与合同扫描件只原样裁切、一比一摆放，禁止旋转、纠斜、提亮、锐化、重采样"],
    triggers:["剪片子","验收成片","挑素材","归档","更新索引","做备份"]},
 
-  {n:"常安",a:"景",role:"总控精进",tags:["任务调度","记忆维护","安全检测","工具精进"],
+  {n:"常安",a:"景",role:"总控精进",tags:["任务调度","记忆维护","安全检测","工具精进","岗位说明","文档归档","电脑维护","软件实测"],
    children:[
      {n:"净机",role:"电脑维护",desc:"安全：查账号、信息与系统三层风险，只读扫描不改动；整理：文件归档去重；整洁：桌面清爽、路径固定。"},
      {n:"求新",role:"工具精进",desc:"放眼全球：盯开源平台趋势与下载榜，下载实测对比，有用的留下、鸡肋的剔除。"}
@@ -223,7 +224,7 @@ const team=[
    path:"统一任务归档目录 · 开源平台",
    triggers:["老规矩","继续","安全检测","维护电脑","有什么新工具","记一下"]},
 
-  {n:"如意",a:"知",role:"私人秘书",tags:["证件提醒","签证材料","购物推荐","日常代办"],
+  {n:"如意",a:"知",role:"私人秘书",tags:["证件提醒","签证材料","购物推荐","日常代办","优惠记录","凭证记录","日程预约","节日提醒"],
    mission:"把生活里的待办与琐碎接住：购物决策给明确推荐、优惠券与省钱信息随手记、签证证件按需跟踪。",
    duties:["购物推荐：按需求对比参数、价格与口碑，只选无差评的知名品牌或连锁","优惠券：记录使用体验与省钱心得（如美团助手优惠券），下次购物优先复用","凭证记录：账号密码只存本地备忘目录，不进公开页面或线上仓库","证件签证：按需维护有效期与材料清单，不主动每日核对","日常代办：日程、预约、生日节日提醒，一句话就能记"],
    can:["你要买东西时，对比参数口碑，直接给一个明确结论","记录并整理优惠券、满减、会员权益，提醒在有效期用掉","账号密码记进本地备忘，需要时直接调取，绝不写进线上页面","护照、日本签等你交代时再跟踪，不主动每日提醒","一句话记下日程、预约、待办，到点提醒"],
@@ -256,7 +257,7 @@ function openModal(m){
   html+=`<div class="block"><div class="bt">职责清单</div><ul>${m.duties.map(d=>`<li>${d}</li>`).join('')}</ul></div>
   <div class="block"><div class="bt">数据路径</div><div class="path">${m.path}</div></div>`;
   if(m.red) html+=`<div class="block"><div class="bt">规则红线</div><ul class="red">${m.red.map(r=>`<li>${r}</li>`).join('')}</ul></div>`;
-  html+=`<div class="block"><div class="bt">召唤方式</div><div class="tags">${m.triggers.map(t=>`<span class="tag">「${t}」</span>`).join('')}</div></div>`;
+  html+=`<div class="block"><div class="bt">召唤方式</div><div class="tags tags-inline">${m.triggers.map(t=>`<span class="tag">「${t}」</span>`).join('')}</div></div>`;
   document.getElementById('mBody').innerHTML=html;
   document.getElementById('mask').classList.add('show');
 }
