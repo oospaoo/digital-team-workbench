@@ -45,7 +45,7 @@
   .sec-hd .note{font-size:12px;color:var(--muted)}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;cursor:pointer;transition:.2s}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px;cursor:pointer;transition:.2s;display:flex;flex-direction:column;min-height:236px}
   .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
   .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
   .num{font-size:12px;color:var(--muted)}
@@ -54,10 +54,10 @@
   .avatar{width:48px;height:48px;border-radius:3px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:21px;margin-bottom:12px}
   .card .name{font-family:var(--serif);font-size:19px}
   .card .role{font-size:12px;color:var(--muted);margin-top:1px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px;align-content:flex-start;min-height:52px}
   .tag{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:2px}
   .subtag{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;border-radius:2px}
-  .more{margin-top:16px;font-size:12px;color:var(--accent)}
+  .more{margin-top:auto;padding-top:16px;font-size:12px;color:var(--accent)}
 
   .board{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px}
@@ -200,7 +200,7 @@ const team=[
    path:"指定产品概念目录 · 网页抓取工具",
    triggers:["整理产品概念","做报价单","调研竞品","出工作报告","翻译这段"]},
 
-  {n:"拾光",a:"拾",role:"影像剪辑",tags:["视频剪辑","成片验收","字幕排版","影像归档","增量备份"],
+  {n:"拾光",a:"拾",role:"影像剪辑",tags:["视频剪辑","成片验收","字幕排版","影像备份"],
    children:[
      {n:"剪辑",role:"成片制作",desc:"按六条硬标准从素材做到成片：情绪传染、音乐渐弱、人像美化、字幕文艺、画质不糊。"},
      {n:"归档",role:"资料维护",desc:"影像按年、档案按主题归档；维护目录说明与索引，每月做一次增量镜像备份。"}
@@ -238,7 +238,7 @@ team.forEach((m,i)=>{
   c.className='card';
   c.innerHTML=`<div class="card-top"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="status"><span class="dot"></span>在岗待命</span></div>
   <div class="avatar">${m.a}</div><div class="name">${m.n}</div><div class="role">${m.role}</div>
-  <div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${m.children?m.children.map(s=>`<span class="subtag">${s.n}</span>`).join(''):''}</div>
+  <div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
   <div class="more">岗位说明</div>`;
   c.onclick=()=>openModal(m);
   grid.appendChild(c);
