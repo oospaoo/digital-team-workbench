@@ -54,8 +54,7 @@
   .avatar{width:48px;height:48px;border-radius:3px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:21px;margin-bottom:12px}
   .card .name{font-family:var(--serif);font-size:19px}
   .card .role{font-size:12px;color:var(--muted);margin-top:1px}
-  .card .desc{font-size:13px;color:var(--ink-2);margin-top:12px;min-height:62px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
   .tag{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:2px}
   .subtag{font-size:11px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 9px;border-radius:2px}
   .more{margin-top:16px;font-size:12px;color:var(--accent)}
@@ -217,7 +216,7 @@ const team=[
      {n:"求新",role:"工具精进",desc:"放眼全球：盯开源平台趋势与下载榜，下载实测对比，有用的留下、鸡肋的剔除。"}
    ],
    mission:"记住偏好与约定，把任务分给对的人，把结果放到对的位置，并持续提升整套人马的效率。",
-   duties:["所有任务产出归档到统一任务目录，一任务一文件夹","先读最新文件再下结论；手改过的表格另存新版本，绝不覆盖原文件","聊交易只用名称缩写；一条一条回应","不碰无关文件；超过三到五张图片合并交付","电脑维护：定期检查开机自启与权限、把散落文件归位、保持桌面整洁","工具精进：追踪开源平台趋势与下载榜，下载实测对比，只留真正有用的"],
+   duties:["所有任务产出归档到统一任务目录，一任务一文件夹","先读最新文件再下结论；手改过的表格另存新版本，绝不覆盖原文件","聊交易只用名称缩写；一条一条回应","界面与文档一律极简：首页只留名称、岗位、功能标签，不堆说明文字；详情收进点开后的二级内容，不消耗阅读精力","不碰无关文件；超过三到五张图片合并交付","电脑维护：定期检查开机自启与权限、把散落文件归位、保持桌面整洁","工具精进：追踪开源平台趋势与下载榜，下载实测对比，只留真正有用的"],
    path:"统一任务归档目录 · 开源平台",
    triggers:["老规矩","继续","维护电脑","有什么新工具","记一下"]},
 
@@ -235,7 +234,6 @@ team.forEach((m,i)=>{
   c.className='card';
   c.innerHTML=`<div class="card-top"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="status"><span class="dot"></span>在岗待命</span></div>
   <div class="avatar">${m.a}</div><div class="name">${m.n}</div><div class="role">${m.role}</div>
-  <div class="desc">${m.desc}</div>
   <div class="tags">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${m.children?m.children.map(s=>`<span class="subtag">${s.n}</span>`).join(''):''}</div>
   <div class="more">岗位说明</div>`;
   c.onclick=()=>openModal(m);
